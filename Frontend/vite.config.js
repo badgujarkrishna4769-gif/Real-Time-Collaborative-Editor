@@ -1,11 +1,27 @@
+
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
-// https://vite.dev/config/
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const monacoApiPath = fileURLToPath(
+  new URL('./node_modules/monaco-editor/esm/vs/editor/editor.api.js', import.meta.url)
+)
+
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
-  },
   plugins: [react(), tailwindcss()],
+
+  resolve: {
+    alias: [
+      {
+        find: 'monaco-editor/esm/vs/editor/editor.api.js',
+        replacement: monacoApiPath
+      }
+    ]
+  },
+
+  optimizeDeps: {
+    exclude: ['y-monaco']
+  }
 })
